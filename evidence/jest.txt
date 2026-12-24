@@ -1,0 +1,14 @@
+
+> screenlog-testing-lab@1.0.0 test
+> jest --runInBand
+
+PASS js-tests/react/LoginForm.test.jsx
+PASS js-tests/unit/title-api.test.js
+PASS js-tests/react/LoginForm.snapshot.test.jsx
+PASS js-tests/unit/validation.test.js
+
+Test Suites: 4 passed, 4 total
+Tests:       36 passed, 36 total
+Snapshots:   1 passed, 1 total
+Time:        2.706 s, estimated 3 s
+Ran all test suites.

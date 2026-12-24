@@ -1,0 +1,120 @@
+diff --git a/src/main/java/com/example/screenlog/repository/InMemoryMediaTitleStore.java b/src/main/java/com/example/screenlog/repository/InMemoryMediaTitleRepository.java
+similarity index 97%
+rename from src/main/java/com/example/screenlog/repository/InMemoryMediaTitleStore.java
+rename to src/main/java/com/example/screenlog/repository/InMemoryMediaTitleRepository.java
+index 26378c5..0e9a5ec 100644
+--- a/src/main/java/com/example/screenlog/repository/InMemoryMediaTitleStore.java
++++ b/src/main/java/com/example/screenlog/repository/InMemoryMediaTitleRepository.java
+@@ -10,10 +10,10 @@ import java.util.function.Function;
+ import java.util.stream.Collectors;
+
+ @Repository
+-public class InMemoryMediaTitleStore implements MediaTitleRepository {
++public class InMemoryMediaTitleRepository implements MediaTitleRepository {
+     private final Map<String, MediaTitle> titles;
+
+-    public InMemoryMediaTitleStore() {
++    public InMemoryMediaTitleRepository() {
+         List<MediaTitle> seedTitles = List.of(
+                 new MediaTitle("arrival", "Arrival", "Movie", "Sci-Fi", 2016, 116, 7.9, "Denis Villeneuve",
+                         "A linguist works with the military to communicate with mysterious visitors."),
+diff --git a/src/main/java/com/example/screenlog/service/CatalogService.java b/src/main/java/com/example/screenlog/service/CatalogService.java
+index 67ba753..ddb82c0 100644
+--- a/src/main/java/com/example/screenlog/service/CatalogService.java
++++ b/src/main/java/com/example/screenlog/service/CatalogService.java
+@@ -29,6 +29,10 @@ public class CatalogService {
+                 .toList();
+     }
+
++    public int catalogSize() {
++        return titleRepository.findAll().size();
++    }
++
+     public MediaTitle getTitle(String id) {
+         return titleRepository.findById(id)
+                 .orElseThrow(() -> new IllegalArgumentException("Title not found."));
+diff --git a/src/main/java/com/example/screenlog/service/FeaturedTitlesService.java b/src/main/java/com/example/screenlog/service/FeaturedTitlesService.java
+index c84c83c..3bfed7f 100644
+--- a/src/main/java/com/example/screenlog/service/FeaturedTitlesService.java
++++ b/src/main/java/com/example/screenlog/service/FeaturedTitlesService.java
+@@ -2,7 +2,6 @@ package com.example.screenlog.service;
+
+ import com.example.screenlog.domain.model.MediaTitle;
+ import com.example.screenlog.repository.MediaTitleRepository;
+-import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.stereotype.Service;
+
+ import java.util.List;
+@@ -10,8 +9,11 @@ import java.util.List;
+ /** Provides a short list of featured titles for the catalog. */
+ @Service
+ public class FeaturedTitlesService {
+-    @Autowired
+-    private MediaTitleRepository mediaTitleRepository;
++    private final MediaTitleRepository mediaTitleRepository;
++
++    public FeaturedTitlesService(MediaTitleRepository mediaTitleRepository) {
++        this.mediaTitleRepository = mediaTitleRepository;
++    }
+
+     public List<MediaTitle> getFeaturedTitles() {
+         return mediaTitleRepository.findAll().stream().limit(3).toList();
+diff --git a/src/main/java/com/example/screenlog/web/controller/CatalogController.java b/src/main/java/com/example/screenlog/web/controller/CatalogController.java
+index 1c5caa0..a5a9fdf 100644
+--- a/src/main/java/com/example/screenlog/web/controller/CatalogController.java
++++ b/src/main/java/com/example/screenlog/web/controller/CatalogController.java
+@@ -1,6 +1,5 @@
+ package com.example.screenlog.web.controller;
+
+-import com.example.screenlog.repository.MediaTitleRepository;
+ import com.example.screenlog.service.CatalogService;
+ import com.example.screenlog.service.WatchlistService;
+ import jakarta.servlet.http.HttpSession;
+@@ -13,14 +12,11 @@ import org.springframework.web.bind.annotation.RequestParam;
+ public class CatalogController {
+     private final CatalogService catalogService;
+     private final WatchlistService watchlistService;
+-    private final MediaTitleRepository mediaTitleRepository;
+
+     public CatalogController(CatalogService catalogService,
+-                             WatchlistService watchlistService,
+-                             MediaTitleRepository mediaTitleRepository) {
++                             WatchlistService watchlistService) {
+         this.catalogService = catalogService;
+         this.watchlistService = watchlistService;
+-        this.mediaTitleRepository = mediaTitleRepository;
+     }
+
+     @GetMapping("/")
+@@ -35,7 +31,7 @@ public class CatalogController {
+                           Model model) {
+         String userEmail = (String) session.getAttribute("userEmail");
+         model.addAttribute("titles", catalogService.search(q, genre));
+-        model.addAttribute("catalogSize", mediaTitleRepository.findAll().size());
++        model.addAttribute("catalogSize", catalogService.catalogSize());
+         model.addAttribute("genres", catalogService.getGenres());
+         model.addAttribute("query", q);
+         model.addAttribute("selectedGenre", genre);
+diff --git a/src/main/java/com/example/screenlog/service/CatalogMetricsController.java b/src/main/java/com/example/screenlog/web/controller/CatalogMetricsController.java
+similarity index 77%
+rename from src/main/java/com/example/screenlog/service/CatalogMetricsController.java
+rename to src/main/java/com/example/screenlog/web/controller/CatalogMetricsController.java
+index bae9e34..15c7b62 100644
+--- a/src/main/java/com/example/screenlog/service/CatalogMetricsController.java
++++ b/src/main/java/com/example/screenlog/web/controller/CatalogMetricsController.java
+@@ -1,5 +1,6 @@
+-package com.example.screenlog.service;
++package com.example.screenlog.web.controller;
+
++import com.example.screenlog.service.CatalogService;
+ import org.springframework.web.bind.annotation.GetMapping;
+ import org.springframework.web.bind.annotation.RestController;
+
+@@ -14,6 +15,6 @@ public class CatalogMetricsController {
+
+     @GetMapping("/api/internal/catalog-size")
+     public int catalogSize() {
+-        return catalogService.search("", "").size();
++        return catalogService.catalogSize();
+     }
+ }

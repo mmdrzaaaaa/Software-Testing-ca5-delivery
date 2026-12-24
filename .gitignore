@@ -1,0 +1,10 @@
+target/
+node_modules/
+cypress/videos/
+cypress/screenshots/
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+.mvn/wrapper/maven-wrapper.jar

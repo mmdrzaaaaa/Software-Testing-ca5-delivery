@@ -1,0 +1,20 @@
+
+> screenlog-testing-lab@1.0.0 test:react
+> jest --runInBand js-tests/react --verbose
+
+PASS js-tests/react/LoginForm.test.jsx
+  LoginForm
+    ✓ shows an empty email input, a masked password input and a login button (159 ms)
+    ✓ reflects typing and submits both credentials once on click (153 ms)
+    ✓ blocks submission with both fields empty (24 ms)
+    ✓ blocks submission with email empty (102 ms)
+    ✓ blocks submission with password empty (75 ms)
+
+PASS js-tests/react/LoginForm.snapshot.test.jsx
+  ✓ matches the initial LoginForm render (13 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       6 passed, 6 total
+Snapshots:   1 passed, 1 total
+Time:        1.819 s, estimated 3 s
+Ran all test suites matching /js-tests\/react/i.

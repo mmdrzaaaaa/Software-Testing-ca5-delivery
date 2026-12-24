@@ -1,0 +1,11 @@
+GET /api/internal/catalog-size
+14
+HTTP 200
+GET /api/titles/arrival
+{"id":"arrival","title":"Arrival","contentType":"Movie","genre":"Sci-Fi","releaseYear":2016,"runtimeMinutes":116,"rating":7.9,"creator":"Denis Villeneuve","synopsis":"A linguist works with the military to communicate with mysterious visitors."}
+HTTP 200
+GET /api/titles/missing
+{"timestamp":"2026-12-16T19:59:45.013Z","status":404,"error":"Not Found","path":"/api/titles/missing"}
+HTTP 404
+GET /catalog (number of data-cy="movie-card" elements)
+14

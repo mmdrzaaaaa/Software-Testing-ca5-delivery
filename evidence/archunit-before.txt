@@ -1,0 +1,29 @@
+-------------------------------------------------------------------------------
+Test set: com.example.screenlog.architecture.ArchitectureTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 3.265 s <<< FAILURE! -- in com.example.screenlog.architecture.ArchitectureTest
+com.example.screenlog.architecture.ArchitectureTest.mvcControllersLiveInTheControllerPackage -- Time elapsed: 0.208 s <<< FAILURE!
+Architecture Violation [Priority: MEDIUM] - Rule 'classes that are annotated with @Controller or are annotated with @RestController should reside in a package '..web.controller..'' was violated (1 times):
+Class <com.example.screenlog.service.CatalogMetricsController> does not reside in a package '..web.controller..' in (CatalogMetricsController.java:0)
+
+com.example.screenlog.architecture.ArchitectureTest.servicesDoNotUseFieldInjection -- Time elapsed: 0.020 s <<< FAILURE!
+Architecture Violation [Priority: MEDIUM] - Rule 'no fields that are declared in classes that reside in a package '..service..' should be annotated with @Autowired' was violated (1 times):
+Field <com.example.screenlog.service.FeaturedTitlesService.mediaTitleRepository> is annotated with @Autowired in (FeaturedTitlesService.java:0)
+
+com.example.screenlog.architecture.ArchitectureTest.repositoryClassesHaveConsistentNames -- Time elapsed: 0.005 s <<< FAILURE!
+Architecture Violation [Priority: MEDIUM] - Rule 'classes that reside in a package '..repository..' should have simple name ending with 'Repository'' was violated (1 times):
+Class <com.example.screenlog.repository.InMemoryMediaTitleStore> does not have simple name ending with 'Repository' in (InMemoryMediaTitleStore.java:0)
+
+com.example.screenlog.architecture.ArchitectureTest.layeredArchitectureIsRespected -- Time elapsed: 0.785 s <<< FAILURE!
+Architecture Violation [Priority: MEDIUM] - Rule 'Layered architecture considering only dependencies in layers, consisting of
+layer 'Controllers' ('..web.controller..')
+layer 'Services' ('..service..')
+layer 'Repositories' ('..repository..')
+layer 'Domain' ('..domain..')
+where layer 'Controllers' may not be accessed by any layer
+where layer 'Services' may only be accessed by layers ['Controllers']
+where layer 'Repositories' may only be accessed by layers ['Services']
+where layer 'Domain' may only be accessed by layers ['Controllers', 'Services', 'Repositories']' was violated (3 times):
+Constructor <com.example.screenlog.web.controller.CatalogController.<init>(com.example.screenlog.service.CatalogService, com.example.screenlog.service.WatchlistService, com.example.screenlog.repository.MediaTitleRepository)> has parameter of type <com.example.screenlog.repository.MediaTitleRepository> in (CatalogController.java:0)
+Field <com.example.screenlog.web.controller.CatalogController.mediaTitleRepository> has type <com.example.screenlog.repository.MediaTitleRepository> in (CatalogController.java:0)
+Method <com.example.screenlog.web.controller.CatalogController.catalog(java.lang.String, java.lang.String, jakarta.servlet.http.HttpSession, org.springframework.ui.Model)> calls method <com.example.screenlog.repository.MediaTitleRepository.findAll()> in (CatalogController.java:38)

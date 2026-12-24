@@ -1,0 +1,46 @@
+
+> screenlog-testing-lab@1.0.0 test:unit
+> jest --runInBand js-tests/unit --verbose
+
+PASS js-tests/unit/title-api.test.js
+  fetchTitleDetails
+    ✓ requests the title once and returns the parsed JSON (5 ms)
+    ✓ encodes reserved characters as part of a single path segment
+    ✓ rejects HTTP 404 without parsing a success body (7 ms)
+    ✓ rejects HTTP 500 without parsing a success body (1 ms)
+    ✓ propagates a rejected network request (1 ms)
+    ✓ rejects id "" before sending a request (2 ms)
+    ✓ rejects id null before sending a request (1 ms)
+    ✓ rejects id undefined before sending a request (1 ms)
+    ✓ rejects id 7 before sending a request (1 ms)
+    ✓ rejects id {} before sending a request (1 ms)
+
+PASS js-tests/unit/validation.test.js
+  isValidEmail
+    ✓ accepts "sam@example.org" (1 ms)
+    ✓ accepts "  sam+movies@film.example.org  " (1 ms)
+    ✓ rejects ""
+    ✓ rejects "   " (1 ms)
+    ✓ rejects "sam"
+    ✓ rejects "@example.org"
+    ✓ rejects "sam@example"
+    ✓ rejects "s am@example.org"
+    ✓ rejects "sam@@example.org"
+    ✓ rejects null (1 ms)
+    ✓ rejects 42
+  validateRegistration
+    ✓ accepts a complete form at the eight-character password boundary (1 ms)
+    ✓ reports all and only the relevant errors for blank name
+    ✓ reports all and only the relevant errors for invalid email
+    ✓ reports all and only the relevant errors for seven-character password
+    ✓ reports all and only the relevant errors for missing email and password
+    ✓ reports all and only the relevant errors for empty fields
+    ✓ reports all and only the relevant errors for empty object
+    ✓ reports all and only the relevant errors for absent form
+    ✓ reports all and only the relevant errors for non-string fields (1 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        1.393 s, estimated 2 s
+Ran all test suites matching /js-tests\/unit/i.
